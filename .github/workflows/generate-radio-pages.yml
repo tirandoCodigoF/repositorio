@@ -1,0 +1,28 @@
+name: Generar paginas por radio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
+concurrency:
+  group: radio-pages
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node generate-radio-pages.js
+      - name: Subir paginas generadas
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add radio sitemap.xml
+          git diff --cached --quiet || git commit -m "Generar paginas por radio [skip ci]"
+          git push
