@@ -87,12 +87,19 @@ var BLOG_URL_DYNAMIC = "";
 <meta content='Escucha todas las estaciones de radio de México en vivo y gratis. En Radios de Mexico reunimos las mejores radios AM, FM y online del país para que encuentres rápido lo que quieres escuchar. Explora radios por estado - desde Jalisco y mexico hasta oaxaca y Baja California y mas - y por ciudad - CDMX, Guadalajara, Monterrey, Puebla, Tijuana y más. Noticias, música, deportes, grupera, pop, podcasts y radio hablada, todo en un solo lugar. Sin apps, sin registro. Solo dale play y escucha radio online desde tu celular, tablet o computadora.' name='description'/>
 <meta content='radios de mexico, radios mexico en vivo, radio online mexico, escuchar radio en vivo, radios cdmx, radios mexicali, la mejor fm, los 40 principales, amor fm, radios de la cuidad de mexico, las radios mas escuchadas de mexico' name='keywords'/>
 <meta content='index, follow, max-image-preview:large' name='robots'/>
-<link rel='canonical'/>
-<meta property='og:title'/>
-<meta content='Escucha radio en vivo de México. Más de 1000 estaciones por estados y ciudades: CDMX, Guadalajara, Monterrey y todo el país. Gratis online.' property='og:description'/>
+
+<meta property='og:title' content='Escuchar Radios de Mexico En vivo Online'/>
+<meta content='Escucha todas las estaciones de radio de México en vivo y gratis. En Radios de Mexico reunimos las mejores radios AM, FM y online del país para que encuentres rápido lo que quieres escuchar. Explora radios por estado - desde Jalisco y mexico hasta oaxaca y Baja California y mas - y por ciudad - CDMX, Guadalajara, Monterrey, Puebla, Tijuana y más. Noticias, música, deportes, grupera, pop, podcasts y radio hablada, todo en un solo lugar. Sin apps, sin registro. Solo dale play y escucha radio online desde tu celular, tablet o computadora.' property='og:description'/>
 <meta content='website' property='og:type'/>
-<meta property='og:url'/>
-<meta property='og:site_name'/>
+<meta property='og:image' content='https://www.radiosmexico.com/og-image.jpg'/>
+<meta property='og:image:width' content='1200'/>
+<meta property='og:image:height' content='630'/>
+<meta property='og:image:alt' content='Radios de Mexico en Vivo - Escucha Gratis Online'/>
+<meta name='twitter:title' content='Escuchar Radios de Mexico En vivo Online'/>
+<meta name='twitter:description' content='Escucha todas las estaciones de radio de México en vivo y gratis. En Radios de Mexico reunimos las mejores radios AM, FM y online del país para que encuentres rápido lo que quieres escuchar. Explora radios por estado - desde Jalisco y mexico hasta oaxaca y Baja California y mas - y por ciudad - CDMX, Guadalajara, Monterrey, Puebla, Tijuana y más. Noticias, música, deportes, grupera, pop, podcasts y radio hablada, todo en un solo lugar. Sin apps, sin registro. Solo dale play y escucha radio online desde tu celular, tablet o computadora.'/>
+<meta name='twitter:image' content='https://www.radiosmexico.com/og-image.jpg'/>
+<meta property='og:url' content='https://www.radiosmexico.com/'/>
+<meta property='og:site_name' content='RadiosMexico.com'/>
 <meta content='summary_large_image' name='twitter:card'/>
 
 <link href='https://fonts.googleapis.com' rel='preconnect'/>
@@ -396,7 +403,7 @@ function roCheckMainDescVisibility(){
     <button onclick='roHideCurrentHero(7)' style='position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--card2);color:var(--text);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2' title='Ocultar por 7 dias'>&#10005;</button>
     <div id='ro-fav-badge' style='display:inline-flex;align-items:center;gap:6px;background:#ff2d55;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;letter-spacing:0.5px;box-shadow:0 2px 6px rgba(255,45,85,.3)'><span style='font-size:13px;filter:brightness(0) invert(1);'>&#10084;&#65039;</span> MIS FAVORITAS</div>
     <h2 id='ro-hero-title-fav' style='margin:10px 0 6px;font-size:22px;font-weight:900;line-height:1.1;color:var(--text)'>Mis Radios <span style='color:#ff2d55'>Favoritas</span> en Vivo</h2>
-    <p id='ro-hero-desc-fav' style='margin:0;font-size:13px;color:var(--muted);line-height:1.4'>Tus radios guardadas con corazón - escucha tus favoritas sin buscar.</p>
+    <p id='ro-hero-desc-fav' style='margin:0;font-size:13px;color:var(--muted);line-height:1.4;text-align:justify;text-align-last:left;hyphens:auto'>Tus radios guardadas con corazón - escucha tus favoritas sin buscar.</p>
     <div id='ro-hero-count-fav' style='margin-top:10px;font-size:12px;font-weight:700;color:#ff2d55'>0 favoritas</div>
   </div>
 </div>
@@ -411,7 +418,7 @@ function roCheckMainDescVisibility(){
       <span id='ro-hero-count' style='background:var(--text);color:var(--bg);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900'>12 estaciones</span>
     </div>
     <h1 id='ro-hero-title' style='margin:0;font-size:clamp(22px,5vw,32px);font-weight:900;line-height:1.1;color:var(--text)'>Radios de <span style='color:#ff6b35'>México</span> en Vivo</h1>
-    <p id='ro-hero-desc' style='margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--muted);max-width:700px'>Disfruta de las mejores radios del estado de México en vivo gratis. Música, noticias y entretenimiento sin registro.</p>
+    <p id='ro-hero-desc' style='margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--muted);max-width:700px;text-align:justify;text-align-last:left;hyphens:auto'>Disfruta de las mejores radios del estado de México en vivo gratis. Música, noticias y entretenimiento sin registro.</p>
   </div>
 </div>
 
@@ -578,8 +585,8 @@ setInterval(rotarAnuncioAdSterra, 60000);
   <div id='ro-seo-bottom-card' style='margin-top:10px;padding:12px 14px;background:#fff7ed;border:1px dashed #fdba74;border-radius:12px;position:relative;padding-right:36px'>
 <button onclick='roHideCurrentBottom(7)' style='position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer' title='Ocultar por 1 día'><svg fill='none' height='12' stroke='currentColor' stroke-linecap='round' stroke-width='2.5' viewBox='0 0 24 24' width='12'><path d='M18 6L6 18M6 6l12 12'></path></svg></button>
 
-<p style='font-size:13.5px;line-height:1.7;color:#431407;margin:0'>🔥 <strong>Radios México EN VIVO</strong> es la plataforma #1 para escuchar <strong>radios de México en vivo gratis</strong> sin descargar app. Más de 150 estaciones online: La Mejor FM, Los 40, Exa FM, Ke Buena, Amor FM y más. Elige tu <strong>estado o ciudad</strong> y dale play al instante en celular o PC. &#161;Música, noticias y deportes las 24 horas!</p>
-<p style='font-size:12px;line-height:1.6;color:#9a3412;margin:6px 0 0'>&#191;Buscas radios de CDMX, Guadalajara, Monterrey, Puebla, Oaxaca o Mexicali? Aquí las tienes todas, gratis y en vivo.</p>
+<p style='font-size:13.5px;line-height:1.7;color:#431407;margin:0;text-align:justify;text-align-last:left;hyphens:auto'>🔥 <strong>Radios México EN VIVO</strong> es la plataforma #1 para escuchar <strong>radios de México en vivo gratis</strong> sin descargar app. Más de 150 estaciones online: La Mejor FM, Los 40, Exa FM, Ke Buena, Amor FM y más. Elige tu <strong>estado o ciudad</strong> y dale play al instante en celular o PC. &#161;Música, noticias y deportes las 24 horas!</p>
+<p style='font-size:12px;line-height:1.6;color:#9a3412;margin:6px 0 0;text-align:justify;text-align-last:left;hyphens:auto'>&#191;Buscas radios de CDMX, Guadalajara, Monterrey, Puebla, Oaxaca o Mexicali? Aquí las tienes todas, gratis y en vivo.</p>
 </div>
 
 <div id='ro-footer' style='max-width:1100px;margin:24px auto 0 auto;padding:24px 16px 110px 16px;text-align:center;border-top:1px solid var(--border);background:var(--bg)'>

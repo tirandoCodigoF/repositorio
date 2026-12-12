@@ -38,3 +38,11 @@ Cuando ya funcione, quita el dominio de Blogger para que no choque, o deja Blogg
 ## Regenerar sitemap cuando agregues radios
 node generate-sitemap.js
 git add sitemap.xml && git commit -m "sitemap" && git push
+
+## Paginas por radio (preview al compartir)
+
+Cada radio tiene su pagina fija en `/radio/<slug>/` con su propio `og:title`, `og:description` y `og:image` (su logo).
+
+- Manual: `node generate-radio-pages.js` y sube lo generado.
+- Automatico: el workflow `.github/workflows/generate-radio-pages.yml` corre el generador cuando subes algo, cada lunes, o cuando lo lanzas a mano.
+- El generador borra primero todas las carpetas viejas de `/radio/` y las vuelve a crear desde la lista actual de Apps Script: si agregas una radio aparece, si la borras desaparece, si cambias link/logo/nombre/ciudad se regenera. Si cambia el nombre o la ciudad, cambia el slug y por lo tanto la URL; si solo cambia el link o el logo, la URL queda igual.
