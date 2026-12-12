@@ -948,7 +948,7 @@ function roTrackImageFail(st){
 
 var likes={}; try{ likes=JSON.parse(localStorage.getItem(LIKE_KEY)||"{}"); }catch(e){}
 var stations=[], current=null, currentIndex=-1, playing=false, filterCat="todas", currentStateFilter=null; currentCityFilter=null;
-var baseTitle=""; try{ baseTitle=getDynamicBlogTitle(); }catch(e){ baseTitle=getDynamicBlogTitle(); }
+var baseTitle=""; try{ baseTitle=getDynamicBlogTitle(); }catch(e){ baseTitle=document.title || 'Radios Mexico'; }
 var baseMetaDesc=""; try{ var md=document.querySelector('meta[name="description"]'); if(md) baseMetaDesc=md.content; }catch(e){}
 
 function roSlugify(str){ try{ return str.toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9\s-]/g,"").trim().replace(/\s+/g,"-").replace(/-+/g,"-").toLowerCase(); }catch(e){ return str.toString().toLowerCase().replace(/\s+/g,"-"); } }
@@ -1030,24 +1030,13 @@ function roGetCitiesOfState(stateNorm){
 function getDynamicBlogTitle(){
   try{
     var el=document.getElementById('ro-blog-title-data');
-    if(el){
-      var t=(el.textContent||el.innerText||'').trim();
-      if(t && t.length>2 && t.indexOf('<data:')==-1 && t.indexOf('<')==-1){
-        return t;
-      }
-    }
-    if(typeof BLOG_TITLE_DYNAMIC !== 'undefined' && BLOG_TITLE_DYNAMIC && BLOG_TITLE_DYNAMIC.length>2 && BLOG_TITLE_DYNAMIC.indexOf('<data:')==-1 && BLOG_TITLE_DYNAMIC.indexOf('<data:')==-1 && BLOG_TITLE_DYNAMIC.indexOf('<')!=0){
-      return BLOG_TITLE_DYNAMIC;
-    }
+    if(el){ var t=(el.textContent||el.innerText||'').trim(); if(t && t.length>2 && t.indexOf('<data:')==-1 && t.indexOf('<')==-1) return t; }
+    if(typeof BLOG_TITLE_DYNAMIC !== 'undefined' && BLOG_TITLE_DYNAMIC && BLOG_TITLE_DYNAMIC.length>2 && BLOG_TITLE_DYNAMIC.indexOf('<data:')==-1 && BLOG_TITLE_DYNAMIC.indexOf('<')!=0) return BLOG_TITLE_DYNAMIC;
     var og=document.querySelector('meta[property="og:site_name"]');
-    if(og && og.getAttribute('content')){
-      var cc=og.getAttribute('content').trim();
-      if(cc.indexOf('<data:')==-1) return cc;
-    }
+    if(og){ var cc=og.getAttribute('content'); if(cc){ cc=cc.trim(); if(cc && cc.indexOf('<data:')==-1) return cc; } }
     if(window._blogTitle) return window._blogTitle;
-    var _og2=document.querySelector('meta[property="og:site_name"]'); if(_og2) return _og2.getAttribute('content').trim();
-    return (document.title.split('|').pop()||"").trim() || document.title || "Radio";
-  }catch(e){ var _og3=document.querySelector('meta[property="og:site_name"]'); if(_og3) return _og3.getAttribute('content').trim(); return document.title || "Radio"; }
+    return (document.title.split('|').pop()||'').trim() || document.title || 'Radios Mexico';
+  }catch(e){ return document.title || 'Radios Mexico'; }
 }
 function applyTheme(){
   var t=localStorage.getItem(THEME_KEY) || "light";
