@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1"/>
 
 <link rel="canonical" href="https://www.radiosmexico.com/"/>
-<meta name="description" content="Escucha todas las estaciones de radio de México en vivo y gratis. Radios por estado y ciudad: CDMX, Guadalajara, Monterrey, Puebla, Oaxaca, Mexicali y más."/>
 
 <script type='text/javascript'>
 
@@ -329,14 +328,16 @@ html,body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif
       <span style='background:var(--text);color:var(--bg);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900'>Más de 1000 radios</span>
     </div>
     <h2 style='margin:0;font-size:clamp(18px,4vw,22px);font-weight:900;line-height:1.2;color:var(--text)'>Radios de <span style='color:#ff6b35'>México en Vivo</span> - Escucha Gratis Online</h2>
-    <p id='ro-desc-visible' style='margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--muted);max-width:900px'>Escucha todas las estaciones de radio de México en vivo y gratis. En Radios de Mexico reunimos las mejores radios AM, FM y online del país para que encuentres rápido lo que quieres escuchar. Explora radios por estado - desde Jalisco y mexico hasta oaxaca y Baja California y mas - y por ciudad - CDMX, Guadalajara, Monterrey, Puebla, Tijuana y más. Noticias, música, deportes, grupera, pop, podcasts y radio hablada, todo en un solo lugar. Sin apps, sin registro. Solo dale play y escucha radio online desde tu celular, tablet o computadora.</p>
+    <p id='ro-desc-visible' style='margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--muted);max-width:900px;text-align:justify;text-align-last:left;hyphens:auto'>Escucha todas las estaciones de radio de México en vivo y gratis. En Radios de Mexico reunimos las mejores radios AM, FM y online del país para que encuentres rápido lo que quieres escuchar. Explora radios por estado - desde Jalisco y mexico hasta oaxaca y Baja California y mas - y por ciudad - CDMX, Guadalajara, Monterrey, Puebla, Tijuana y más. Noticias, música, deportes, grupera, pop, podcasts y radio hablada, todo en un solo lugar. Sin apps, sin registro. Solo dale play y escucha radio online desde tu celular, tablet o computadora.</p>
   </div>
 </div>
 <script>
 
 (function(){
   try{
-    var meta=document.querySelector('meta[name="description"]');
+    var metas=document.querySelectorAll('meta[name="description"]');
+    var meta=null;
+    for(var mi=0;mi<metas.length;mi++){ if(!meta || (metas[mi].content||'').length > (meta.content||'').length){ meta=metas[mi]; } }
     var target=document.getElementById('ro-desc-visible');
     if(meta && target && meta.content && meta.content.length>80){
       target.innerHTML=meta.content;
