@@ -1,0 +1,103 @@
+// generate-radio-pages.js
+// Genera 1 pagina fija por radio en /radio/<slug>/ con sus propias etiquetas OG.
+// Asi WhatsApp / Facebook ven el preview de ESA radio, no el del inicio.
+// Uso:  node generate-radio-pages.js
+// - Lee la lista actual de tu Apps Script (la misma que usa el sitio).
+// - Borra TODAS las carpetas viejas de /radio/ y las vuelve a crear desde cero.
+//   Si agregas una radio -> aparece. Si la borras -> desaparece.
+//   Si cambias link/logo/nombre/ciudad -> se regenera con los datos nuevos.
+// - Actualiza sitemap.xml con home + todas las radios.
+// - Si cambia el nombre o la ciudad, cambia el slug y por lo tanto la URL.
+//   Si solo cambia el link o el logo, el slug y la URL quedan igual.
+const fs = require('fs');
+const path = require('path');
+const M3U_URL = 'https://script.google.com/macros/s/AKfycbxXQXBGSBjmw3BnPaQLMbswGpzq35YHX1RnL9ofJsv4xsocCo24byetAqMNpF9Vgpg3hw/exec';
+const SITE = 'https://www.radiosmexico.com';
+function slugify(s){
+  return s.toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9\s-]/g,'').trim().replace(/\s+/g,'-').replace(/-+/g,'-').toLowerCase();
+}
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/'/g,'&#39;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function getAttr(line, a){
+  const i = line.indexOf(a + '=');
+  if (i === -1) return '';
+  const q = line.indexOf('"', i + a.length + 1);
+  if (q === -1) return '';
+  const r = line.indexOf('"', q + 1);
+  if (r === -1) return '';
+  return line.substring(q + 1, r);
+}
+function parseM3U(txt){
+  const out = []; const lines = txt.split('\n'); let pend = null; const slugCount = {};
+  for (const raw of lines){
+    const line = raw.replace('\r','').trim(); if (!line) continue;
+    if (line.indexOf('#EXTINF') === 0){
+      pend = { name: line.split(',').pop().trim(), group: getAttr(line,'group-title'), logo: getAttr(line,'tvg-logo') };
+    } else if (line.indexOf('http') === 0){
+      if (!pend) pend = { name: 'Radio ' + (out.length + 1), group: '', logo: '' };
+      let citySlug = '';
+      if (pend.group && pend.group.indexOf(' - ') > -1){ const c = pend.group.split(' - ')[0].trim(); if (c) citySlug = slugify(c); }
+      const base = slugify(pend.name);
+      const cand = citySlug ? base + '-' + citySlug : base;
+      let slug = cand;
+      if (slugCount[cand] === undefined){ slugCount[cand] = 1; } else { slugCount[cand]++; slug = cand + '-' + slugCount[cand]; }
+      out.push({ name: pend.name, group: pend.group, logo: pend.logo, url: line, slug });
+      pend = null;
+    }
+  }
+  return out;
+}
+function pageFor(st){
+  const title = 'Escucha ' + st.name + ' en vivo' + (st.group ? ' - ' + st.group : '') + ' | RadiosMexico.com';
+  const appTitle = 'Escuchar ' + st.name + ' en Vivo de ' + (st.group || 'Mexico') + ', Mexico';
+  const desc = 'Escucha ' + st.name + ' en vivo gratis online' + (st.group ? ' desde ' + st.group + '.' : '.') + ' Musica, noticias y mas, sin registro y sin app. Dale play y escucha radio en vivo desde tu celular o PC.';
+  const url = SITE + '/radio/' + st.slug;
+  const img = st.logo || (SITE + '/og-image.jpg');
+  // La pagina es chiquita: trae las OG para WhatsApp/Facebook y
+  // para el visitante carga la app completa (/index.html) conservando la URL /radio/<slug>,
+  // asi el reproductor abre esa radio como siempre.
+  return '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="utf-8"/>\n<meta name="viewport" content="width=device-width,initial-scale=1"/>\n<title>' + esc(title) + '</title>\n'
+    + '<meta name="description" content="' + esc(desc) + '"/>\n'
+    + '<link rel="canonical" href="' + url + '"/>\n'
+    + '<meta property="og:title" content="' + esc(title) + '"/>\n'
+    + '<meta property="og:description" content="' + esc(desc) + '"/>\n'
+    + '<meta property="og:type" content="website"/>\n'
+    + '<meta property="og:url" content="' + url + '"/>\n'
+    + '<meta property="og:site_name" content="RadiosMexico.com"/>\n'
+    + '<meta property="og:image" content="' + esc(img) + '"/>\n'
+    + '<meta property="og:image:alt" content="' + esc(st.name) + ' en vivo"/>\n'
+    + '<meta name="twitter:card" content="summary_large_image"/>\n'
+    + '<meta name="twitter:title" content="' + esc(title) + '"/>\n'
+    + '<meta name="twitter:description" content="' + esc(desc) + '"/>\n'
+    + '<meta name="twitter:image" content="' + esc(img) + '"/>\n'
+    + '<meta name="robots" content="index, follow"/>'
+    + '<link rel="icon" href="../../favicon.ico"/>\n'
+    + '<link rel="apple-touch-icon" href="../../logo.png"/>\n'
+    + '<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("ro_theme_v2")||"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}</script>' + '<style>body{margin:0;background:#f4f4f5;color:#111;font-family:system-ui,sans-serif}.ro-loader{position:fixed;inset:0;z-index:99999;background:#f4f4f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}html[data-theme="dark"] body,html[data-theme="dark"] .ro-loader{background:radial-gradient(ellipse at center,#1e1e1e 0%,#131313 100%);color:#fff}@keyframes roFadeIn{from{opacity:0}to{opacity:1}}.ro-loader img{width:110px;height:110px;object-fit:contain;border-radius:22px;background:#ff5a00}.ro-loader .ro-spin{width:38px;height:38px;border:4px solid #ddd;border-top-color:#ff5a00;border-radius:50%;animation:roSpin .8s linear infinite}html[data-theme="dark"] .ro-loader .ro-spin{border-color:#2a2a2a;border-top-color:#ff5a00}@keyframes roSpin{to{transform:rotate(360deg)}}</style>\n</head>\n<body>\n'
+    + '<div class="ro-loader"><img src="' + esc(img) + '" data-fb="../../logo.png" onerror="this.onerror=null;this.src=this.dataset.fb" alt=""/><div class="ro-spin"></div></div>\n'
+    + '<h1>' + esc(st.name) + ' en vivo</h1>\n<p>' + esc(desc) + '</p>\n'
+    + '<p><a href="../../">Escuchar en RadiosMexico.com</a></p>\n'
+    + '<script>var RO_LOGO=' + JSON.stringify(img) + ';var RO_TITLE=' + JSON.stringify(appTitle) + ';fetch("../../index.html").then(function(r){if(!r.ok){throw new Error("fetch index "+r.status);}return r.text();}).then(function(html){html=html.split("__RO_DEEP_LOGO__").join(RO_LOGO);html=html.split("__RO_DEEP_TITLE__").join(RO_TITLE);document.open();document.write(html);document.close();}).catch(function(){window.location.href="../../";});</script>\n'
+    + '<noscript><a href="../../">Ir a RadiosMexico.com</a></noscript>\n</body>\n</html>\n';
+}
+async function main(){
+  const res = await fetch(M3U_URL);
+  if (!res.ok) throw new Error('No se pudo leer la lista M3U, HTTP ' + res.status);
+  const stations = parseM3U(await res.text());
+  console.log('Radios en la lista:', stations.length);
+  const radioDir = path.join(__dirname, 'radio');
+  // Limpieza total: lo que ya no esta en la lista, desaparece.
+  fs.rmSync(radioDir, { recursive: true, force: true });
+  fs.mkdirSync(radioDir, { recursive: true });
+  const urls = [SITE + '/'];
+  for (const st of stations){
+    const dir = path.join(radioDir, st.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), pageFor(st));
+    urls.push(SITE + '/radio/' + st.slug);
+  }
+  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + urls.map(u => '  <url><loc>' + u + '</loc></url>').join('\n') + '\n</urlset>\n';
+  fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemap);
+  console.log('Paginas generadas:', stations.length, '| sitemap.xml actualizado');
+}
+main().catch(function(e){ console.error(e); process.exit(1); });
