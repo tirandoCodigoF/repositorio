@@ -13,10 +13,6 @@ Ya no da 404 en /radio/... porque GitHub Pages sirve 404.html (copia de index.ht
 - robots.txt
 - generate-sitemap.js = jala la lista M3U desde tu Apps Script y regenera sitemap.xml con TODAS las radios
 
-## IMPORTANTE PARA PROBAR EN GITHUB.IO
-Este ZIP viene SIN CNAME para que puedas probar en github.io sin que te redirija a tu dominio.
-Cuando ya jale bien y quieras mover tu dominio, crea el archivo CNAME con una línea: www.radiosmexico.com
-
 ## Cómo subirlo
 1. En GitHub crea un repo nuevo, por ejemplo radiosmexico-web (puede ser público)
 2. Sube TODOS estos archivos a la raíz del repo (no dentro de una carpeta)

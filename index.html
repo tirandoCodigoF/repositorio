@@ -237,41 +237,10 @@ function roGoHomeSmart(){
     
     
       
-      .ro-tag-wrap{display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;margin-bottom:4px!important}
-.ro-led-simple{width:8px!important;height:8px!important;min-width:8px!important;border-radius:50%!important;display:none;flex-shrink:0!important;align-self:center!important;margin-top:1px!important}
-.ro-led-simple.green{background:#22c55e!important;box-shadow:0 0 6px #22c55e, 0 0 10px #22c55e!important;animation:roPulse 1s infinite!important}
-.ro-led-simple.red{background:#ef4444!important;box-shadow:0 0 6px #ef4444, 0 0 10px #ef4444!important;animation:roPulseRed 0.6s infinite!important}
-@keyframes roPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.25)}}
-@keyframes roPulseRed{0%,100%{opacity:1}50%{opacity:0.4}}
-#ro-led-status{width:10px!important;height:10px!important;border-radius:50%!important;display:none}
-#ro-led-status.green{background:#22c55e!important;box-shadow:0 0 8px #22c55e!important;animation:roPulse 1s infinite!important}
-#ro-led-status.red{background:#ef4444!important;box-shadow:0 0 8px #ef4444!important;animation:roPulseRed 0.6s infinite!important}
-
-
-/* V42 JS FIX */
-#ro-header-inner{flex-wrap:nowrap !important}
-
-</style>
-    
-  
-    
-    1x1
-      true
-      true
-      
-      true
-      1
-      false
-      false
-      false
-    
-    
-
-  
-
-
-<div id='ro-app'>
+      <div id='ro-app'>
 <style>
+.ro-tag-wrap{display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;margin-bottom:4px!important}.ro-led-simple{width:8px!important;height:8px!important;min-width:8px!important;border-radius:50%!important;display:none;flex-shrink:0!important;align-self:center!important;margin-top:1px!important}.ro-led-simple.green{background:#22c55e!important;box-shadow:0 0 6px #22c55e,0 0 10px #22c55e!important;animation:roPulse 1s infinite!important}.ro-led-simple.red{background:#ef4444!important;box-shadow:0 0 6px #ef4444,0 0 10px #ef4444!important;animation:roPulseRed .6s infinite!important}@keyframes roPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.25)}}@keyframes roPulseRed{0%,100%{opacity:1}50%{opacity:.4}}#ro-led-status{width:10px!important;height:10px!important;border-radius:50%!important;display:none}#ro-led-status.green{background:#22c55e!important;box-shadow:0 0 8px #22c55e!important;animation:roPulse 1s infinite!important}#ro-led-status.red{background:#ef4444!important;box-shadow:0 0 8px #ef4444!important;animation:roPulseRed .6s infinite!important}#ro-header-inner{flex-wrap:nowrap!important}
+
 :root{--bg:#0a0a0a;--card:#151515;--card2:#1f1f1f;--border:#242424;--text:#ffffff;--muted:#9aa0a6;--pill:#222}
 [data-theme=&#39;light&#39;]{--bg:#f4f4f5;--card:#ffffff;--card2:#f0f0f0;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--pill:#e5e7eb}
 html,body{background:var(--bg);color:var(--text);font-family:&#39;Outfit&#39;,sans-serif;transition:background .2s,color .2s}
