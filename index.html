@@ -191,6 +191,29 @@ body{margin:0} #comments{display:none !important}
 #themeToggle{background:#111;border:1px solid #222;color:#fff;border-radius:999px;padding:10px 14px;min-width:44px;font-weight:800;cursor:pointer;flex-shrink:0}
 @media(max-width:768px){#ro-header-inner{flex-direction:column!important;gap:14px;padding:12px 14px} #ro-logo-wrap{width:100%;justify-content:flex-start} #ro-logo-icon{width:48px!important;height:48px!important;border-radius:13px!important} #ro-logo{font-size:18px!important;width:100%} #ro-logo-sub{display:none} #ro-search-mode-wrap{width:100%;gap:8px} #ro-search-wrap{flex:1;width:100%} #ro-header-wrap #ro-search{width:100%!important;max-width:100%!important;flex:1;box-sizing:border-box;padding:11px 14px 11px 38px!important;font-size:13px!important;border-radius:12px!important} #themeToggle{width:44px;min-width:44px;height:44px;flex:0 0 44px;padding:0!important;border-radius:12px!important}}
 </style>
+<script>
+/* Base del sitio: en dominio propio es '' ; en github.io/repositorio es '/repositorio'.
+   Se detecta de la URL actual, asi las ligas /radio/... no pierden la subcarpeta. */
+(function(){try{
+  var KNOWN=['radio','radios-de','radios-mas-escuchadas','radios-mas-escuchadas-de','mis-favoritos','search','p'];
+  var seg=window.location.pathname.split('/').filter(function(x){return x;});
+  var base='';
+  if(seg.length>0){
+    var first=seg[0];
+    var isKnown = KNOWN.some(function(k){return first===k||first.indexOf(k+'-')===0;});
+    if(!isKnown) base='/'+first;
+  }
+  window.RO_BASE=base;
+  document.addEventListener('DOMContentLoaded',function(){
+    if(!base) return;
+    document.querySelectorAll('a[href^="/"]').forEach(function(a){
+      var h=a.getAttribute('href');
+      if(h==='/') a.setAttribute('href', base+'/');
+      else if(h && h.indexOf(base)!==0) a.setAttribute('href', base+h);
+    });
+  });
+}catch(e){window.RO_BASE='';}})();
+</script>
 </head>
 <body>
 <div id='ro-header-wrap'>
@@ -939,7 +962,7 @@ function roTrackImageFail(st){
     if(!st || !st.logo) return;
     var logoUrl = st.logo;
     var radioSlug = (typeof roGetSlug==="function") ? roGetSlug(st) : "";
-    var urlRadio = window.location.origin + "/radio/" + radioSlug; // con dominio, ej: https://radiosdemexico.com/radio/buenisiima-850-am-mexicali
+    var urlRadio = window.location.origin+window.RO_BASE+ "/radio/" + radioSlug; // con dominio, ej: https://radiosdemexico.com/radio/buenisiima-850-am-mexicali
     var key = "ro_imgfail_" + logoUrl;
     var last = localStorage.getItem(key+"_time");
     if(last){
@@ -1121,7 +1144,7 @@ function roTrackPlay(s){
     localPlays[s.name]++;
     localStorage.setItem(PLAY_KEY, JSON.stringify(localPlays));
         if(APPS_SCRIPT_URL && APPS_SCRIPT_URL.indexOf("https")===0){
-      var payload = JSON.stringify({action:"play", estacion:s.name, slug:roGetSlug(s), grupo:s.group||s.cat, url_stream:s.url, url_pagina:window.location.origin+"/radio/"+roGetSlug(s), pagina:window.location.href});
+      var payload = JSON.stringify({action:"play", estacion:s.name, slug:roGetSlug(s), grupo:s.group||s.cat, url_stream:s.url, url_pagina:window.location.origin+window.RO_BASE+"/radio/"+roGetSlug(s), pagina:window.location.href});
             fetch(APPS_SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:payload}).then(function(){  }).catch(function(err){ console.error("[Radios] Error enviando a Sheet", err); });
     } else {
           }
@@ -1221,7 +1244,7 @@ function buildSEOM3UList(){
                 history.pushState({radio:stationSlug}, "", "/radio/"+stationSlug);
                 try{ var d=roCheckDeepLink(); if(d) roApplyDeepLink(d); }catch(e){}
               }
-            }catch(e){ console.error(e); window.location.href="/radio/"+stationSlug; }
+            }catch(e){ console.error(e); window.location.href=window.RO_BASE+"/radio/"+stationSlug; }
           });
         })(st, slug, st.name);
         list.appendChild(a);
@@ -1303,7 +1326,7 @@ function buildFilters(){
         filterCat="mis-favoritos";
         try{ var md=document.getElementById('ro-main-desc-card'); if(md) md.style.display='none'; var sh=document.getElementById('ro-state-hero'); if(sh) sh.style.display='none'; var sm=document.getElementById('ro-seo-main'); if(sm) sm.style.display='none'; var cf=document.getElementById('ro-cities-footer'); if(cf) cf.style.display='none'; }catch(e){}
         roUpdateMisFavoritosSEO(roGetFavCount());
-        try{ history.pushState({favoritos:true}, "", window.location.origin+"/mis-favoritos"); }catch(e){}
+        try{ history.pushState({favoritos:true}, "", window.location.origin+window.RO_BASE+"/mis-favoritos"); }catch(e){}
         roSetSearchVisibility(true);
         render();
         try{roCheckMainDescVisibility();}catch(e){}
@@ -1398,7 +1421,7 @@ function roUpdateSEOMeta(s){
     var blogName = getDynamicBlogTitle();
     var title="Escuchar "+s.name+" en Vivo de "+city+", Mexico";
     var desc="Escucha "+s.name+" ("+city+") en vivo online gratis. Transmision en directo 24 horas, sin registro. "+s.name+" - radio de "+city+" Mexico online. "+title+"";
-    var url=window.location.origin+"/radio/"+slug;
+    var url=window.location.origin+window.RO_BASE+"/radio/"+slug;
     document.title=title;
     var mDesc=document.querySelector('meta[name="description"]'); if(mDesc) mDesc.setAttribute("content", desc);
     var ogT=document.querySelector('meta[property="og:title"]'); if(ogT) ogT.setAttribute("content", title);
@@ -1412,8 +1435,8 @@ function roResetSEOMeta(){
   try{
     document.title=baseTitle;
     var md=document.querySelector('meta[name="description"]'); if(md && baseMetaDesc) md.setAttribute("content", baseMetaDesc);
-    var ogU=document.querySelector('meta[property="og:url"]'); if(ogU) ogU.setAttribute("content", window.location.origin+"/");
-    var can=document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute("href", window.location.origin+"/");
+    var ogU=document.querySelector('meta[property="og:url"]'); if(ogU) ogU.setAttribute("content", window.location.origin+window.RO_BASE+"/");
+    var can=document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute("href", window.location.origin+window.RO_BASE+"/");
     var old=document.getElementById("ld-current-radio"); if(old) old.remove();
     var old2=document.getElementById("ld-state-page"); if(old2) old2.remove();
     try{ var fh=document.getElementById('ro-fav-hero'); if(fh) fh.style.display='none'; }catch(e){}
@@ -1425,7 +1448,7 @@ function roUpdateStateSEO(stateDisplay, count){ try{ var hero=document.getElemen
     var blogName = getDynamicBlogTitle();
     var title="Radios de "+stateDisplay+" en Vivo - "+count+" Estaciones Gratis | "+blogName;
     var desc="Escucha "+count+" radios de "+stateDisplay+" en vivo online gratis. Las mejores estaciones de "+stateDisplay+", Mexico - musica, noticias y entretenimiento 24h sin registro. Radios de "+stateDisplay+" EN VIVO.";
-    var slug=roStateSlug(stateDisplay); var url=window.location.origin+"/radios-de-"+slug;
+    var slug=roStateSlug(stateDisplay); var url=window.location.origin+window.RO_BASE+"/radios-de-"+slug;
     document.title=title;
     var mDesc=document.querySelector('meta[name="description"]'); if(mDesc) mDesc.setAttribute("content", desc);
     var ogT=document.querySelector('meta[property="og:title"]'); if(ogT) ogT.setAttribute("content", title);
@@ -1447,7 +1470,7 @@ function roUpdateCitySEO(city, stateDisplay, count){
     var title="Radios de "+cityState+" en Vivo - "+count+" Estaciones Gratis | "+blogName;
     var desc="Escucha "+count+" radios de "+cityState+" en vivo online gratis. Las mejores estaciones de "+city+", "+stateDisplay+", Mexico - musica, noticias, pop, banda y mas. Radios de "+cityState+" EN VIVO 24 horas sin registro.";
     var slug=roCitySlug(city, stateDisplay);
-    var url=window.location.origin+"/radios-de-"+slug;
+    var url=window.location.origin+window.RO_BASE+"/radios-de-"+slug;
     document.title=title;
     var mDesc=document.querySelector('meta[name="description"]'); if(mDesc) mDesc.setAttribute("content", desc);
     var ogT=document.querySelector('meta[property="og:title"]'); if(ogT) ogT.setAttribute("content", title);
@@ -1696,7 +1719,7 @@ function roBuildMasEscuchadasLD(stateDisplay, count){
             "name":st.name,
             "genre":st.cat||"Radio",
             "areaServed":st.group||"Mexico",
-            "url": window.location.origin+"/radio/"+roGetSlug(st)
+            "url": window.location.origin+window.RO_BASE+"/radio/"+roGetSlug(st)
           }
         };
       })
@@ -1765,7 +1788,7 @@ function roUpdateMasEscuchadasSEO(stateDisplay, count, isState){
       title="Radios mas escuchadas de "+stateDisplay+" en Vivo - Top "+baseCount+" | "+getDynamicBlogTitle();
       desc="Escucha las "+baseCount+" radios mas escuchadas de "+stateDisplay+" en vivo.";
       slug=roStateSlug(stateDisplay);
-      url=window.location.origin+"/radios-mas-escuchadas-de-"+slug;
+      url=window.location.origin+window.RO_BASE+"/radios-mas-escuchadas-de-"+slug;
       var ht=document.getElementById("ro-hero-title"); if(ht) ht.innerHTML='Las mas escuchadas de <span style="color:#ff6b35">'+stateDisplay+'</span> en Vivo';
       var hd=document.getElementById("ro-hero-desc"); if(hd) hd.textContent="Ranking de las "+baseCount+" radios mas escuchadas de "+stateDisplay+" en vivo.";
     
@@ -1817,7 +1840,7 @@ function roUpdateMasEscuchadasSEO(stateDisplay, count, isState){
     } else {
       title="Radios mas escuchadas de Mexico en Vivo - Top "+baseCount+" | "+getDynamicBlogTitle();
       desc="Escucha las "+baseCount+" radios mas escuchadas de Mexico en vivo.";
-      url=window.location.origin+"/radios-mas-escuchadas";
+      url=window.location.origin+window.RO_BASE+"/radios-mas-escuchadas";
       var ht2=document.getElementById("ro-hero-title"); if(ht2) ht2.innerHTML='Radios <span style="color:#ff6b35">mas escuchadas</span> de Mexico en Vivo';
       var hd2=document.getElementById("ro-hero-desc"); if(hd2) hd2.textContent="Descubre el ranking de las "+baseCount+" radios mas escuchadas de Mexico.";
       var hc2=document.getElementById("ro-hero-count"); if(hc2) hc2.textContent="Top "+baseCount;
@@ -1847,7 +1870,7 @@ function roUpdateMisFavoritosSEO(count){
     if(!c) c = roGetFavCount();
     var title = "Mis Radios Favoritas en Vivo - "+c+" Estaciones | "+blogName;
     var desc = "Escucha tus "+c+" radios favoritas de Mexico en vivo online gratis. Tus estaciones guardadas con corazon en "+blogName+" - musica, noticias y entretenimiento 24h sin registro.";
-    var url = window.location.origin+"/mis-favoritos";
+    var url = window.location.origin+window.RO_BASE+"/mis-favoritos";
     document.title = title;
     var mDesc=document.querySelector('meta[name="description"]'); if(mDesc) mDesc.setAttribute("content", desc);
     var ogT=document.querySelector('meta[property="og:title"]'); if(ogT) ogT.setAttribute("content", title);
@@ -2016,7 +2039,7 @@ function roGoHome(){
 function updateSEOTitle(s){
   if(s){
     roUpdateSEOMeta(s);
-    try{ var old=document.getElementById("ld-current-radio"); if(old) old.remove(); var cur=document.createElement("script"); cur.type="application/ld+json"; cur.id="ld-current-radio"; cur.textContent=JSON.stringify({"@context":"https://schema.org","@type":"RadioStation","name":s.name,"broadcastDisplayName":s.name,"genre":s.cat,"areaServed":s.group,"url":window.location.origin+"/radio/"+roGetSlug(s),"image":s.logo,"inLanguage":"es-MX"}); document.head.appendChild(cur); }catch(e){}
+    try{ var old=document.getElementById("ld-current-radio"); if(old) old.remove(); var cur=document.createElement("script"); cur.type="application/ld+json"; cur.id="ld-current-radio"; cur.textContent=JSON.stringify({"@context":"https://schema.org","@type":"RadioStation","name":s.name,"broadcastDisplayName":s.name,"genre":s.cat,"areaServed":s.group,"url":window.location.origin+window.RO_BASE+"/radio/"+roGetSlug(s),"image":s.logo,"inLanguage":"es-MX"}); document.head.appendChild(cur); }catch(e){}
   } else { roResetSEOMeta(); }
 }
 function updateTitle(s){ if(s){ updateSEOTitle(s); } else { roResetSEOMeta(); } }
@@ -2629,7 +2652,7 @@ function toggleLike(s){
     s.likes=likes[s.name].count;
     localStorage.setItem(LIKE_KEY, JSON.stringify(likes));
     if(APPS_SCRIPT_URL && APPS_SCRIPT_URL.indexOf("https")===0){
-      var payload = JSON.stringify({action:"like", delta: delta, estacion:s.name, slug:roGetSlug(s), grupo:s.group||s.cat, url_stream:s.url, url_pagina:window.location.origin+"/radio/"+roGetSlug(s), pagina:window.location.href});
+      var payload = JSON.stringify({action:"like", delta: delta, estacion:s.name, slug:roGetSlug(s), grupo:s.group||s.cat, url_stream:s.url, url_pagina:window.location.origin+window.RO_BASE+"/radio/"+roGetSlug(s), pagina:window.location.href});
       fetch(APPS_SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:payload}).then(function(){}).catch(function(err){ console.error("[Radios] Error enviando like a Sheet", err); });
     }
     try{ buildFilters(); }catch(e){}
@@ -2694,7 +2717,7 @@ function autoReportFail(s, reason){
         grupo:s.group||s.cat||"",
         url_stream:s.url,
         reason: reason||"desconocido",
-        pagina: window.location.origin + "/radio/" + roGetSlug(s),
+        pagina: window.location.origin+window.RO_BASE+ "/radio/" + roGetSlug(s),
         fecha: new Date().toISOString(),
         fecha_local: new Date().toLocaleString(),
         count_local_12h: data.count,
@@ -2831,7 +2854,7 @@ function roApplyDeepLink(link){
           if(btn) btn.classList.add("active");
         }
       }catch(e){}
-      if(link.legacy){ try{ history.replaceState({mas:true}, "", window.location.origin+"/radios-mas-escuchadas"); }catch(e){} }
+      if(link.legacy){ try{ history.replaceState({mas:true}, "", window.location.origin+window.RO_BASE+"/radios-mas-escuchadas"); }catch(e){} }
       return true;
     }
     if(link.type==="mas-state"){
@@ -2851,7 +2874,7 @@ function roApplyDeepLink(link){
           if(btn2) btn2.classList.add("active");
         }
       }catch(e){}
-      if(link.legacy){ try{ history.replaceState({mas:true, state:link.state}, "", window.location.origin+"/radios-mas-escuchadas-de-"+roStateSlug(link.state)); }catch(e){} }
+      if(link.legacy){ try{ history.replaceState({mas:true, state:link.state}, "", window.location.origin+window.RO_BASE+"/radios-mas-escuchadas-de-"+roStateSlug(link.state)); }catch(e){} }
       return true;
     }
     if(link.type==="radio"){

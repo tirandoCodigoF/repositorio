@@ -51,6 +51,7 @@ function pageFor(st){
   const desc = 'Escucha ' + st.name + ' en vivo gratis online' + (st.group ? ' desde ' + st.group + '.' : '.') + ' Musica, noticias y mas, sin registro y sin app. Dale play y escucha radio en vivo desde tu celular o PC.';
   const url = SITE + '/radio/' + st.slug;
   const img = st.logo || (SITE + '/og-image.jpg');
+  // La pagina es chiquita: usa rutas RELATIVAS (../../index.html), no /index.html, porque en github.io/repositorio "/" es github.io, no el repo.
   // La pagina es chiquita: trae las OG para WhatsApp/Facebook y
   // para el visitante carga la app completa (/index.html) conservando la URL /radio/<slug>,
   // asi el reproductor abre esa radio como siempre.
@@ -70,9 +71,9 @@ function pageFor(st){
     + '<meta name="twitter:image" content="' + esc(img) + '"/>\n'
     + '<meta name="robots" content="index, follow"/>\n</head>\n<body>\n'
     + '<h1>' + esc(st.name) + ' en vivo</h1>\n<p>' + esc(desc) + '</p>\n'
-    + '<p><a href="/">Escuchar en RadiosMexico.com</a></p>\n'
-    + '<script>fetch("/index.html").then(function(r){return r.text();}).then(function(html){document.open();document.write(html);document.close();}).catch(function(){window.location.href="/";});</script>\n'
-    + '<noscript><a href="/">Ir a RadiosMexico.com</a></noscript>\n</body>\n</html>\n';
+    + '<p><a href="../../">Escuchar en RadiosMexico.com</a></p>\n'
+    + '<script>fetch("../../index.html").then(function(r){return r.text();}).then(function(html){document.open();document.write(html);document.close();}).catch(function(){window.location.href="../../";});</script>\n'
+    + '<noscript><a href="../../">Ir a RadiosMexico.com</a></noscript>\n</body>\n</html>\n';
 }
 async function main(){
   const res = await fetch(M3U_URL);

@@ -46,3 +46,9 @@ Cada radio tiene su pagina fija en `/radio/<slug>/` con su propio `og:title`, `o
 - Manual: `node generate-radio-pages.js` y sube lo generado.
 - Automatico: el workflow `.github/workflows/generate-radio-pages.yml` corre el generador cuando subes algo, cada lunes, o cuando lo lanzas a mano.
 - El generador borra primero todas las carpetas viejas de `/radio/` y las vuelve a crear desde la lista actual de Apps Script: si agregas una radio aparece, si la borras desaparece, si cambias link/logo/nombre/ciudad se regenera. Si cambia el nombre o la ciudad, cambia el slug y por lo tanto la URL; si solo cambia el link o el logo, la URL queda igual.
+
+## Si lo pruebas en github.io/repositorio
+
+La app detecta sola la subcarpeta (`window.RO_BASE`) y la conserva en todas las ligas `/radio/...`, `/radios-de-...`, etc. Por eso ya no te avienta a `github.io/radio/...` sin el repo. Las paginas generadas usan rutas relativas (`../../index.html`), no `/index.html`.
+
+Si una radio te da 404 en github.io, es porque el workflow todavia no genero su carpeta en `/radio/<slug>/`. Revisa en Actions que el workflow `Generar paginas por radio` haya terminado en verde.
