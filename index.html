@@ -64,9 +64,9 @@ var BLOG_URL_DYNAMIC = "";
   "@context":"https://schema.org",
   "@type":"FAQPage",
   "mainEntity":[
-    {"@type":"Question","name":"&#191;Cómo escuchar radios de México en vivo gratis?","acceptedAnswer":{"@type":"Answer","text":"Solo selecciona una estación y dale play. No necesitas registro ni app. Funciona en celular y PC."}},
-    {"@type":"Question","name":"&#191;Puedo escuchar radios de Mexicali en vivo?","acceptedAnswer":{"@type":"Answer","text":"Sí, tenemos Los 40 Mexicali, La Mejor y más estaciones de Mexicali, Baja California en vivo 24h."}},
-    {"@type":"Question","name":"&#191;Las radios son gratis y sin cortes?","acceptedAnswer":{"@type":"Answer","text":"Sí, todas las estaciones son transmisiones oficiales en vivo y gratuitas."}}
+    {"@type":"Question","name":"¿Cómo escuchar radios de México en vivo gratis?","acceptedAnswer":{"@type":"Answer","text":"Solo selecciona una estación y dale play. No necesitas registro ni app. Funciona en celular y PC."}},
+    {"@type":"Question","name":"¿Puedo escuchar radios de Mexicali en vivo?","acceptedAnswer":{"@type":"Answer","text":"Sí, tenemos Los 40 Mexicali, La Mejor y más estaciones de Mexicali, Baja California en vivo 24h."}},
+    {"@type":"Question","name":"¿Las radios son gratis y sin cortes?","acceptedAnswer":{"@type":"Answer","text":"Sí, todas las estaciones son transmisiones oficiales en vivo y gratuitas."}}
   ]
 }
 </script>
@@ -242,8 +242,8 @@ function roGoHomeSmart(){
 .ro-tag-wrap{display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;margin-bottom:4px!important}.ro-led-simple{width:8px!important;height:8px!important;min-width:8px!important;border-radius:50%!important;display:none;flex-shrink:0!important;align-self:center!important;margin-top:1px!important}.ro-led-simple.green{background:#22c55e!important;box-shadow:0 0 6px #22c55e,0 0 10px #22c55e!important;animation:roPulse 1s infinite!important}.ro-led-simple.red{background:#ef4444!important;box-shadow:0 0 6px #ef4444,0 0 10px #ef4444!important;animation:roPulseRed .6s infinite!important}@keyframes roPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.25)}}@keyframes roPulseRed{0%,100%{opacity:1}50%{opacity:.4}}#ro-led-status{width:10px!important;height:10px!important;border-radius:50%!important;display:none}#ro-led-status.green{background:#22c55e!important;box-shadow:0 0 8px #22c55e!important;animation:roPulse 1s infinite!important}#ro-led-status.red{background:#ef4444!important;box-shadow:0 0 8px #ef4444!important;animation:roPulseRed .6s infinite!important}#ro-header-inner{flex-wrap:nowrap!important}
 
 :root{--bg:#0a0a0a;--card:#151515;--card2:#1f1f1f;--border:#242424;--text:#ffffff;--muted:#9aa0a6;--pill:#222}
-[data-theme=&#39;light&#39;]{--bg:#f4f4f5;--card:#ffffff;--card2:#f0f0f0;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--pill:#e5e7eb}
-html,body{background:var(--bg);color:var(--text);font-family:&#39;Outfit&#39;,sans-serif;transition:background .2s,color .2s}
+[data-theme='light']{--bg:#f4f4f5;--card:#ffffff;--card2:#f0f0f0;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--pill:#e5e7eb}
+html,body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;transition:background .2s,color .2s}
 #ro-top{max-width:1100px;margin:0 auto;padding:0 14px}
 #ro-search{width:100%;max-width:560px;display:block;margin:14px auto;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:14px 20px;color:var(--text);outline:none;box-sizing:border-box}
 #ro-filters-wrap{position:relative;display:flex;align-items:center;margin:0 -2px}
@@ -437,24 +437,24 @@ function roCheckMainDescVisibility(){
 
 <script>
 function rotarAnuncioAdSterra() {
-    const contenedor = document.getElementById(&#39;banner-dinamico&#39;);
+    const contenedor = document.getElementById('banner-dinamico');
     
     // 1. Limpiamos por completo el anuncio anterior
-    contenedor.innerHTML = &#39;&#39;;
+    contenedor.innerHTML = '';
 
     // 2. Configuramos las opciones con tus datos reales
     window.atOptions = {
-        &#39;key&#39; : &#39;f3605b79791824454d98a223d0b2e7c8&#39;,
-        &#39;format&#39; : &#39;iframe&#39;,
-        &#39;height&#39; : 90,
-        &#39;width&#39; : 728,
-        &#39;params&#39; : {}
+        'key' : 'f3605b79791824454d98a223d0b2e7c8',
+        'format' : 'iframe',
+        'height' : 90,
+        'width' : 728,
+        'params' : {}
     };
 
     // 3. Creamos e inyectamos el script con tu dominio e ID reales
-    const nuevoScript = document.createElement(&#39;script&#39;);
-    nuevoScript.type = &#39;text/javascript&#39;;
-    nuevoScript.src = &#39;https://www.highrevenueformat.com/f3605b79791824454d98a223d0b2e7c8/invoke.js&#39;;
+    const nuevoScript = document.createElement('script');
+    nuevoScript.type = 'text/javascript';
+    nuevoScript.src = 'https://www.highrevenueformat.com/f3605b79791824454d98a223d0b2e7c8/invoke.js';
 
     // 4. Insertamos el script en el contenedor para ejecutar la recarga
     contenedor.appendChild(nuevoScript);
@@ -488,7 +488,7 @@ setInterval(rotarAnuncioAdSterra, 60000);
     </div>
     <button onclick='document.getElementById(&apos;ro-search&apos;).value=&apos;&apos;; document.getElementById(&apos;ro-search&apos;).dispatchEvent(new Event(&apos;input&apos;));' style='background:var(--card2);border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0;white-space:nowrap'>&#10005; Limpiar</button>
   </div>
-  <style>@media(max-width:600px){#ro-search-results{padding:10px 6px 0!important}#ro-search-results&gt;div{padding:12px 12px!important;gap:8px!important;border-radius:14px!important}#ro-search-results-title{font-size:13px!important;-webkit-line-clamp:3!important}#ro-search-results-count{font-size:11px!important}}</style>
+  <style>@media(max-width:600px){#ro-search-results{padding:10px 6px 0!important}#ro-search-results>div{padding:12px 12px!important;gap:8px!important;border-radius:14px!important}#ro-search-results-title{font-size:13px!important;-webkit-line-clamp:3!important}#ro-search-results-count{font-size:11px!important}}</style>
 </div>
 
 <div id='ro-status'>Cargando radios...</div>
@@ -588,11 +588,11 @@ setInterval(rotarAnuncioAdSterra, 60000);
   transition:all .15s;
   cursor:pointer;
 }
-[data-theme=&#39;light&#39;] .ro-seo-item{
+[data-theme='light'] .ro-seo-item{
   background:#f1f3f5;
   border:1px solid #e9ecef;
 }
-[data-theme=&#39;dark&#39;] .ro-seo-item{
+[data-theme='dark'] .ro-seo-item{
   background:#1e1e1e;
   border:1px solid #2a2a2a;
 }
@@ -601,38 +601,38 @@ setInterval(rotarAnuncioAdSterra, 60000);
 .ro-seo-item-sub{ font-size:11px; font-weight:600; color:var(--muted); margin-top:2px; text-transform:uppercase; letter-spacing:0.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .ro-seo-item.active{ background:var(--text); border-color:var(--text); }
 .ro-seo-item.active .ro-seo-item-title, .ro-seo-item.active .ro-seo-item-sub{ color:var(--bg) !important; }
-[data-theme=&#39;light&#39;] .ro-seo-item.active .ro-seo-item-title, [data-theme=&#39;light&#39;] .ro-seo-item.active .ro-seo-item-sub{ color:#fff !important; }
-[data-theme=&#39;dark&#39;] .ro-seo-item.active{ background:#fff !important; }
-[data-theme=&#39;dark&#39;] .ro-seo-item.active .ro-seo-item-title, [data-theme=&#39;dark&#39;] .ro-seo-item.active .ro-seo-item-sub{ color:#000 !important; }
+[data-theme='light'] .ro-seo-item.active .ro-seo-item-title, [data-theme='light'] .ro-seo-item.active .ro-seo-item-sub{ color:#fff !important; }
+[data-theme='dark'] .ro-seo-item.active{ background:#fff !important; }
+[data-theme='dark'] .ro-seo-item.active .ro-seo-item-title, [data-theme='dark'] .ro-seo-item.active .ro-seo-item-sub{ color:#000 !important; }
 .ro-filter-home{ background:linear-gradient(135deg,#ff6b35,#ff8c42) !important; color:#fff !important; border-color:#ff6b35 !important; font-weight:800 !important; display:inline-flex; align-items:center; gap:6px; }
 .ro-filter-home:hover{ transform:translateY(-1px); box-shadow:0 4px 12px rgba(255,107,53,.3); }
 .ro-filter-home svg{ width:14px; height:14px; fill:currentColor; }
 
 .ro-seo-item-title{ color:var(--text) !important; }
 .ro-seo-item-sub{ color:var(--muted) !important; }
-[data-theme=&#39;dark&#39;] .ro-seo-item:hover{ background:#252525 !important; border-color:#3a3a3a !important; }
-#ro-state-hero button[onclick*=&#39;roHideCurrentHero&#39;]{
+[data-theme='dark'] .ro-seo-item:hover{ background:#252525 !important; border-color:#3a3a3a !important; }
+#ro-state-hero button[onclick*='roHideCurrentHero']{
   background:var(--card2) !important;
   color:var(--text) !important;
   border:1px solid var(--border) !important;
   opacity:0.9;
 }
-#ro-state-hero button[onclick*=&#39;roHideCurrentHero&#39;] svg{
+#ro-state-hero button[onclick*='roHideCurrentHero'] svg{
   stroke:var(--text) !important;
 }
-#ro-state-hero button[onclick*=&#39;roHideCurrentHero&#39;]:hover{
+#ro-state-hero button[onclick*='roHideCurrentHero']:hover{
   background:var(--text) !important;
   color:var(--bg) !important;
 }
 
 
-#ro-toggle-states, #ro-toggle-cities, button[id*=&#39;toggle-&#39;]{
+#ro-toggle-states, #ro-toggle-cities, button[id*='toggle-']{
   color:var(--text) !important;
   background:var(--card2) !important;
   border:1px solid var(--border) !important;
 }
-[data-theme=&#39;dark&#39;] #ro-toggle-states,
-[data-theme=&#39;dark&#39;] #ro-toggle-cities{
+[data-theme='dark'] #ro-toggle-states,
+[data-theme='dark'] #ro-toggle-cities{
   background:#2a2a2a !important;
   color:#fff !important;
   border-color:#3a3a3a !important;
@@ -645,15 +645,15 @@ setInterval(rotarAnuncioAdSterra, 60000);
 #ro-seo-bottom-card button svg{
   stroke:var(--text) !important;
 }
-[data-theme=&#39;dark&#39;] #ro-seo-bottom-card{
+[data-theme='dark'] #ro-seo-bottom-card{
   background:linear-gradient(135deg,#2a1a0a 0%, #3d2600 100%) !important;
   border-color:#4a3000 !important;
 }
-[data-theme=&#39;dark&#39;] #ro-seo-bottom-card h3,
-[data-theme=&#39;dark&#39;] #ro-seo-bottom-card p{
+[data-theme='dark'] #ro-seo-bottom-card h3,
+[data-theme='dark'] #ro-seo-bottom-card p{
   color:#ffedd5 !important;
 }
-[data-theme=&#39;dark&#39;] #ro-seo-bottom-card h3 span{
+[data-theme='dark'] #ro-seo-bottom-card h3 span{
   color:#ff8c42 !important;
 }
 
@@ -661,7 +661,7 @@ setInterval(rotarAnuncioAdSterra, 60000);
 #themeToggle{
   transition:all .15s !important;
 }
-[data-theme=&#39;dark&#39;] #themeToggle{
+[data-theme='dark'] #themeToggle{
   background:#fff !important;
   color:#111 !important;
   border-color:#e5e7eb !important;
@@ -677,12 +677,12 @@ setInterval(rotarAnuncioAdSterra, 60000);
 #ro-main-desc-card button:hover svg{
   stroke:var(--bg) !important;
 }
-[data-theme=&#39;dark&#39;] #ro-seo-bottom-card button{
+[data-theme='dark'] #ro-seo-bottom-card button{
   background:#1a1a1a !important;
   color:#fff !important;
   border-color:#333 !important;
 }
-[data-theme=&#39;dark&#39;] #ro-seo-bottom-card button svg{
+[data-theme='dark'] #ro-seo-bottom-card button svg{
   stroke:#fff !important;
 }
 
@@ -736,8 +736,8 @@ setInterval(rotarAnuncioAdSterra, 60000);
 #ro-app-promo-download{
   background:#111; color:#fff; border:none; border-radius:999px; padding:8px 14px; font-size:12.5px; font-weight:800; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px;
 }
-[data-theme=&#39;light&#39;] #ro-app-promo-download{ background:#111; color:#fff }
-[data-theme=&#39;dark&#39;] #ro-app-promo-download{ background:#fff; color:#111 }
+[data-theme='light'] #ro-app-promo-download{ background:#111; color:#fff }
+[data-theme='dark'] #ro-app-promo-download{ background:#fff; color:#111 }
 #ro-app-promo-close{
   width:28px; height:28px; border-radius:50%; border:1px solid var(--border,#e5e7eb); background:transparent; color:var(--muted,#6b7280); cursor:pointer; display:flex; align-items:center; justify-content:center;
 }
@@ -1032,11 +1032,11 @@ function getDynamicBlogTitle(){
     var el=document.getElementById('ro-blog-title-data');
     if(el){
       var t=(el.textContent||el.innerText||'').trim();
-      if(t && t.length>2 && t.indexOf('<data:')==-1 && t.indexOf('&lt;')==-1){
+      if(t && t.length>2 && t.indexOf('<data:')==-1 && t.indexOf('<')==-1){
         return t;
       }
     }
-    if(typeof BLOG_TITLE_DYNAMIC !== 'undefined' && BLOG_TITLE_DYNAMIC && BLOG_TITLE_DYNAMIC.length>2 && BLOG_TITLE_DYNAMIC.indexOf('<data:')==-1 && BLOG_TITLE_DYNAMIC.indexOf('&lt;data:')==-1 && BLOG_TITLE_DYNAMIC.indexOf('<')!=0){
+    if(typeof BLOG_TITLE_DYNAMIC !== 'undefined' && BLOG_TITLE_DYNAMIC && BLOG_TITLE_DYNAMIC.length>2 && BLOG_TITLE_DYNAMIC.indexOf('<data:')==-1 && BLOG_TITLE_DYNAMIC.indexOf('<data:')==-1 && BLOG_TITLE_DYNAMIC.indexOf('<')!=0){
       return BLOG_TITLE_DYNAMIC;
     }
     var og=document.querySelector('meta[property="og:site_name"]');
