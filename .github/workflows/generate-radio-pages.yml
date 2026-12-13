@@ -1,0 +1,50 @@
+name: Generar paginas de radios
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Detectar dominio
+        id: site
+        run: |
+          if [ -n "${{ vars.SITE_URL }}" ]; then
+            echo "url=${{ vars.SITE_URL }}" >> $GITHUB_OUTPUT
+          elif [ -f CNAME ]; then
+            D=$(tr -d ' \n\r' < CNAME)
+            echo "url=https://$D" >> $GITHUB_OUTPUT
+          else
+            echo "url=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" >> $GITHUB_OUTPUT
+          fi
+      - name: Hornear dominio en index y 404
+        run: |
+          SITE="${{ steps.site.outputs.url }}"
+          # 1) si todavia esta el placeholder, reemplazarlo
+          sed -i "s#__SITE_URL__#$SITE#g" index.html 404.html
+          # 2) si ya habia un dominio horneado distinto (cambio de dominio), reemplazarlo
+          OLD=$(grep -o 'rel="canonical" href="[^"]*"' index.html | head -1 | sed 's/.*href="//;s/"$//;s:/$::')
+          if [ -n "$OLD" ] && [ "$OLD" != "$SITE" ]; then
+            ESC=$(printf '%s' "$OLD" | sed 's/[.\[\*^$#&]/\\&/g')
+            sed -i "s#$ESC#$SITE#g" index.html 404.html
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generar paginas y sitemap
+        env:
+          SITE_URL: ${{ steps.site.outputs.url }}
+        run: |
+          node generate-radio-pages.js
+          node generate-sitemap.js
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "v41: paginas, sitemap y metas con dominio detectado"
+          git push
